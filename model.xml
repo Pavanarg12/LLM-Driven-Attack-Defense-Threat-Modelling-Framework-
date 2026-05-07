@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<__version__>1.31</__version__>
+<theModel>
+    <theName>Simple Web App Security Model</theName>
+    <theVersion>1.0</theVersion>
+    <theSynopsis>A basic model for a web application with user login, database, and threat scenarios.</theSynopsis>
+    <theAuthors>Vivekanand S J</theAuthors>
+    <theCreationDate>2025-07-10</theCreationDate>
+    <theLastModifiedDate>2025-07-10</theLastModifiedDate>
+</theModel>
+<theEnvironments>
+    <theName>Default</theName>
+    <theShortCode>DEF</theShortCode>
+    <theDescription>General environment for risk analysis.</theDescription>
+    <theDuplicateProperty>None</theDuplicateProperty>
+    <theOverridingEnvironment></theOverridingEnvironment>
+</theEnvironments>
+<thePersonas>
+    <theName>Web User</theName>
+    <theActivities>Login</theActivities>
+    <theActivities>View dashboard</theActivities>
+    <theAttitudes>Security-aware</theAttitudes>
+    <theAttitudes>Tech-savvy</theAttitudes>
+    <theAptitudes>Moderate</theAptitudes>
+    <theMotivations>Access app features</theMotivations>
+    <theSkills>Basic Internet usage</theSkills>
+    <theNarrative>A typical user accessing the app.</theNarrative>
+    <thePersonaType>Primary</thePersonaType>
+    <theEnvironmentProperties>
+        <theEnvironmentName>Default</theEnvironmentName>
+        <theDirectFlag>true</theDirectFlag>
+        <theNarrative>Interacts with the system via a browser.</theNarrative>
+        <theRoles>User</theRoles>
+    </theEnvironmentProperties>
+</thePersonas>
+<theAssets>
+    <theName>User Database</theName>
+    <theShortCode>DB</theShortCode>
+    <theDescription>Stores user credentials and profile data.</theDescription>
+    <theSignificance>High</theSignificance>
+    <theType>Data</theType>
+    <theCriticalRationale>Contains sensitive data</theCriticalRationale>
+    <theEnvironmentProperties>
+        <theEnvironmentName>Default</theEnvironmentName>
+        <theProperties>
+            <theProperty>Confidentiality</theProperty>
+            <theValue>High</theValue>
+            <theRationale>User data must be protected</theRationale>
+        </theProperties>
+        <theProperties>
+            <theProperty>Integrity</theProperty>
+            <theValue>High</theValue>
+            <theRationale>Corruption of user data is harmful</theRationale>
+        </theProperties>
+        <theProperties>
+            <theProperty>Availability</theProperty>
+            <theValue>Medium</theValue>
+            <theRationale>App needs it but can temporarily cache</theRationale>
+        </theProperties>
+    </theEnvironmentProperties>
+</theAssets>
+<theThreats>
+    <theName>SQL Injection</theName>
+    <theType>Attack</theType>
+    <theMethod>Code Injection</theMethod>
+    <theEnvironmentProperties>
+        <theEnvironmentName>Default</theEnvironmentName>
+        <theLikelihood>High</theLikelihood>
+        <theAssets>User Database</theAssets>
+        <theAttackers>Unknown Attacker</theAttackers>
+        <theRationale>DB is vulnerable to direct SQL inputs</theRationale>
+    </theEnvironmentProperties>
+</theThreats>
+<theVulnerabilities>
+    <theName>Unescaped Input</theName>
+    <theDescription>User inputs not sanitized before database queries.</theDescription>
+    <theType>Input Validation</theType>
+    <theEnvironmentProperties>
+        <theEnvironmentName>Default</theEnvironmentName>
+        <theSeverity>High</theSeverity>
+        <theAssets>User Database</theAssets>
+        <theRationale>Allows direct execution of SQL</theRationale>
+    </theEnvironmentProperties>
+</theVulnerabilities>
+<theRisks>
+    <theName>DB Compromise</theName>
+    <theThreatName>SQL Injection</theThreatName>
+    <theVulnerabilityName>Unescaped Input</theVulnerabilityName>
+    <theEnvironmentProperties>
+        <theEnvironmentName>Default</theEnvironmentName>
+        <theLikelihood>High</theLikelihood>
+        <theSeverity>High</theSeverity>
+        <theRiskRating>Very High</theRiskRating>
+    </theEnvironmentProperties>
+</theRisks>

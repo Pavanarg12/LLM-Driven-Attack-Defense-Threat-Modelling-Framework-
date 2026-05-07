@@ -1,0 +1,124 @@
+{
+  "__version__": "1.31",
+  "theModel": {
+    "theName": "Simple Web App Security Model",
+    "theVersion": "1.0",
+    "theSynopsis": "A basic model for a web application with user login, database, and threat scenarios.",
+    "theAuthors": ["Vivekanand S J"],
+    "theCreationDate": "2025-07-10",
+    "theLastModifiedDate": "2025-07-10"
+  },
+  "theEnvironments": [
+    {
+      "theName": "Default",
+      "theShortCode": "DEF",
+      "theDescription": "General environment for risk analysis.",
+      "theEnvironments": [],
+      "theDuplicateProperty": "None",
+      "theOverridingEnvironment": ""
+    }
+  ],
+  "thePersonas": [
+    {
+      "theName": "Web User",
+      "theActivities": ["Login", "View dashboard"],
+      "theAttitudes": ["Security-aware", "Tech-savvy"],
+      "theAptitudes": ["Moderate"],
+      "theMotivations": ["Access app features"],
+      "theSkills": ["Basic Internet usage"],
+      "theIntrinsic": [],
+      "theContextual": [],
+      "theNarrative": "A typical user accessing the app.",
+      "thePersonaType": "Primary",
+      "theTags": [],
+      "theEnvironmentProperties": [
+        {
+          "theEnvironmentName": "Default",
+          "theDirectFlag": true,
+          "theNarrative": "Interacts with the system via a browser.",
+          "theRoles": ["User"]
+        }
+      ]
+    }
+  ],
+  "theAssets": [
+    {
+      "theName": "User Database",
+      "theShortCode": "DB",
+      "theDescription": "Stores user credentials and profile data.",
+      "theSignificance": "High",
+      "theType": "Data",
+      "theCriticalRationale": "Contains sensitive data",
+      "theEnvironmentProperties": [
+        {
+          "theEnvironmentName": "Default",
+          "theProperties": [
+            {
+              "theProperty": "Confidentiality",
+              "theValue": "High",
+              "theRationale": "User data must be protected"
+            },
+            {
+              "theProperty": "Integrity",
+              "theValue": "High",
+              "theRationale": "Corruption of user data is harmful"
+            },
+            {
+              "theProperty": "Availability",
+              "theValue": "Medium",
+              "theRationale": "App needs it but can temporarily cache"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "theThreats": [
+    {
+      "theName": "SQL Injection",
+      "theType": "Attack",
+      "theMethod": "Code Injection",
+      "theTags": [],
+      "theEnvironmentProperties": [
+        {
+          "theEnvironmentName": "Default",
+          "theLikelihood": "High",
+          "theAssets": ["User Database"],
+          "theAttackers": ["Unknown Attacker"],
+          "theRationale": "DB is vulnerable to direct SQL inputs"
+        }
+      ]
+    }
+  ],
+  "theVulnerabilities": [
+    {
+      "theName": "Unescaped Input",
+      "theDescription": "User inputs not sanitized before database queries.",
+      "theType": "Input Validation",
+      "theTags": [],
+      "theEnvironmentProperties": [
+        {
+          "theEnvironmentName": "Default",
+          "theSeverity": "High",
+          "theAssets": ["User Database"],
+          "theRationale": "Allows direct execution of SQL"
+        }
+      ]
+    }
+  ],
+  "theRisks": [
+    {
+      "theName": "DB Compromise",
+      "theThreatName": "SQL Injection",
+      "theVulnerabilityName": "Unescaped Input",
+      "theEnvironmentProperties": [
+        {
+          "theEnvironmentName": "Default",
+          "theLikelihood": "High",
+          "theSeverity": "High",
+          "theRiskRating": "Very High"
+        }
+      ]
+    }
+  ]
+}
